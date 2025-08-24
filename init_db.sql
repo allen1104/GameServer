@@ -1,0 +1,30 @@
+
+CREATE DATABASE IF NOT EXISTS gameserver DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gameserver;
+
+-- 创建数据库用户并授权
+CREATE USER IF NOT EXISTS 'user'@'%' IDENTIFIED BY 'userpassword';
+GRANT ALL PRIVILEGES ON gameserver.* TO 'user'@'%';
+FLUSH PRIVILEGES;
+
+-- 创建排行榜表
+CREATE TABLE IF NOT EXISTS plane_game_ranking (
+  id INT(11) NOT NULL AUTO_INCREMENT COMMENT '自增主键ID',
+  player_name VARCHAR(50) NOT NULL COMMENT '玩家姓名',
+  score INT(11) NOT NULL DEFAULT 0 COMMENT '游戏得分',
+  create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',
+  ip VARCHAR(45) DEFAULT NULL COMMENT '用户IP',
+  browser VARCHAR(256) DEFAULT NULL COMMENT '浏览器信息',
+  PRIMARY KEY (id),
+  KEY idx_score (score) COMMENT '用于排行榜查询的分数索引'
+y
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='飞机大战游戏分数排行榜';
+
+-- 游戏开始访问记录表
+CREATE TABLE IF NOT EXISTS game_start_log (
+  id INT(11) NOT NULL AUTO_INCREMENT COMMENT '自增主键ID',
+  ip VARCHAR(45) DEFAULT NULL COMMENT '用户IP',
+  browser VARCHAR(256) DEFAULT NULL COMMENT '浏览器信息',
+  start_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '访问时间',
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='游戏开始访问记录表';
