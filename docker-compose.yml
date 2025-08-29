@@ -1,26 +1,11 @@
 version: '3.8'
 services:
-  db:
-    image: mysql:8.0
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: gameserver
-      MYSQL_USER: user
-      MYSQL_PASSWORD: userpassword
-    volumes:
-      - db_data:/var/lib/mysql
-    ports:
-      - "3306:3306"
   web:
     build: .
     environment:
-      DB_HOST: db
+      DB_HOST: 101.126.133.7:9006
       DB_USER: user
       DB_PASSWORD: userpassword
       DB_NAME: gameserver
     ports:
-      - "5000:5000"
-    depends_on:
-      - db
-volumes:
-  db_data:
+      - "18682:5050"
